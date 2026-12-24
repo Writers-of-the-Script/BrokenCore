@@ -36,7 +36,7 @@ jobs:
                     MAVEN_TOKEN: ${{ secrets.MAVEN_TOKEN }}
 
             -   name: Publish Neoforge to Discord
-                if: forgejo.event_name == 'push'
+                if: github.event_name == 'push'
                 run: ./gradlew :neoforge:publishDiscord --continue
                 continue-on-error: true
                 env:
@@ -45,7 +45,7 @@ jobs:
                     DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
             -   name: Publish Fabric to Discord
-                if: forgejo.event_name == 'push'
+                if: github.event_name == 'push'
                 run: ./gradlew :fabric:publishDiscord --continue
                 continue-on-error: true
                 env:
