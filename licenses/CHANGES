@@ -1,0 +1,16 @@
+CHANGES TO OTHER LIBRARIES INCLUDED IN THE MOD
+
+- GeckoLib is unchanged, and included via Jar-in-Jar.
+- Kotlin Standard Libraries & Serialization libraries are unchanged, and included via Jar-in-Jar.
+- Endec libraries are unchanged, and included via Jar-in-Jar.
+- owo-lib is unchanged, and included via Jar-in-Jar.
+
+# NeoForge
+
+Parts of NeoForge (https://github.com/neoforged/NeoForge, 1.21.1 branch), specifically around models and datagen,
+were taken, modified to support our uses and cross-loader compatibility, and converted to Kotlin.
+
+NeoForge is licensed under the LGPL-v2.1 license, which can be found in `LICENSE_neoforge` inside this jar,
+and their guidelines can be viewed here: https://github.com/neoforged/NeoForge/blob/1.21.1/README-LICENSE.md
+
+These files can only be found under `compat/net/neoforged/neoforge/*`.

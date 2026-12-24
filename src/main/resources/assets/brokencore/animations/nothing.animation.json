@@ -1,0 +1,8 @@
+{
+    "_comment": "this animation file is for entities/models that shouldn't have any animations, pass null into animation path in model codes",
+	"format_version": "1.8.0",
+	"animations": {
+	},
+	"geckolib_format_version": 2
+}
+

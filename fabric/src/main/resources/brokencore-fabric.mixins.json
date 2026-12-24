@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "net.thebrokenscript.brokencore.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BuiltInRegistriesMixin",
+    "ItemStackHolderIsMixin",
+    "client.BlockStateHolderIsMixin",
+    "events.BlockItemPlaceMixin",
+    "events.EntityMountMixin",
+    "events.ItemStackAttributesMixin",
+    "events.ServerGamePacketListenerImplMixin",
+    "events.ServerLevelSpawnMixin",
+    "features.gravity.LivingEntityMixin"
+  ],
+  "client": [
+    "client.CameraAnglesMixin",
+    "client.EffectInstanceMixin",
+    "client.FabricParticleEngineAccessor",
+    "client.ItemBlockRenderTypesMixin",
+    "client.ShaderInstanceLayerUniformsMixin",
+    "client.ShaderInstanceMixin",
+    "client.SoundEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

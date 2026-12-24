@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "package": "net.thebrokenscript.brokencore.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DatagenModLoaderAccessor",
+    "ExistingFileHelperAccessor",
+    "IBlockEntityRendererExtensionMixin",
+    "ICommonPacketListenerMixin",
+    "client.ChunkRenderTypeSetAllMixin",
+    "client.ChunkRenderTypeSetIteratorMixin",
+    "compat.veil.ForgeRenderTypeStageHandlerMixin",
+    "events.ServerGamePacketListenerImplMixin",
+    "features.gravity.ILivingEntityExtensionMixin",
+    "patches.BaseFlowingFluidMixin"
+  ],
+  "client": [
+    "ItemBlockRenderTypesMixin",
+    "client.NeoParticleEngineAccessor",
+    "client.ParticleEngineMixin",
+    "client.ParticleMixin",
+    "client.ShaderInstanceMixin",
+    "client.SoundEngineMixin",
+    "devtool.NeoGuiMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

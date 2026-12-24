@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "compat.net.neoforged.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+  ],
+  "client": [
+    "BlockElementAccessor",
+    "GuiLightAccessor",
+    "ItemTransformDeserializerAccessor",
+    "MinecraftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}
