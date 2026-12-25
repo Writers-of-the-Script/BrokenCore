@@ -1113,6 +1113,13 @@ abstract class BlockStateProvider(
 
     }
 
+    fun crossBlockWithRenderType(block: Block, texture: ResourceLocation, renderType: String) {
+        crossBlock(
+            block,
+            models().cross(name(block), texture).renderType(renderType)
+        )
+    }
+
     fun pottedFlowerBlock(block: Block, texture: ResourceLocation) {
         pottedFlowerBlock(
             block,
