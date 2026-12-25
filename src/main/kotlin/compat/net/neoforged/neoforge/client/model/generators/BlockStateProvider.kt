@@ -117,6 +117,7 @@ abstract class BlockStateProvider(
         ResourceLocation.fromNamespaceAndPath(rl.namespace, rl.path + suffix)
 
     fun cubeAll(block: Block): ModelFile = models().cubeAll(name(block), blockTexture(block))
+    fun cubeAllWithRenderType(block: Block): ModelFile = models().cubeAll(name(block), blockTexture(block))
 
     fun simpleBlock(block: Block, expander: Function<ModelFile, Array<ConfiguredModel>>) {
         simpleBlock(block, *expander.apply(cubeAll(block)))
