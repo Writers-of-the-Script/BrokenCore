@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableList
 import com.google.common.collect.ImmutableMap
 import com.google.gson.*
 import compat.net.neoforged.neoforge.common.data.ExistingFileHelper
+import net.minecraft.client.renderer.RenderType
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.CachedOutput
@@ -124,6 +125,10 @@ abstract class BlockStateProvider(
     @JvmOverloads
     fun simpleBlock(block: Block, model: ModelFile = cubeAll(block)) {
         simpleBlock(block, ConfiguredModel(model))
+    }
+
+    fun simpleBlockWithRenderType(block: Block, renderType: String) {
+        simpleBlock(block, models().cubeAll(name(block), blockTexture(block)).renderType(renderType))
     }
 
     fun simpleBlockItem(block: Block, model: ModelFile) {
