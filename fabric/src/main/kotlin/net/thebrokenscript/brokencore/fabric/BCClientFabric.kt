@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents
@@ -20,6 +21,7 @@ import net.thebrokenscript.brokencore.api.BCApi
 import net.thebrokenscript.brokencore.api.client.event.ClientPlayerEvents
 import net.thebrokenscript.brokencore.api.client.event.RenderEvents
 import net.thebrokenscript.brokencore.api.client.event.RenderStage
+import net.thebrokenscript.brokencore.api.client.platform.PlatformParticleRegistry
 import net.thebrokenscript.brokencore.api.client.shader.PostShaderManager
 import net.thebrokenscript.brokencore.api.event.GameEvent.Companion.call
 import net.thebrokenscript.brokencore.api.event.game.ClientEvents
@@ -50,6 +52,10 @@ class BCClientFabric : ClientModInitializer {
         PlatformRegistries.INSTANCE.ensureRegistered()
 
         BCClient.init()
+
+        (PlatformParticleRegistry.INSTANCE as PlatformParticleRegistryImpl).forEach { type, registration ->
+            ParticleFactoryRegistry.getInstance().register(type, registration::create)
+        }
 
         ClientTickEvents.END_CLIENT_TICK.register {
             BCClient.tick()
