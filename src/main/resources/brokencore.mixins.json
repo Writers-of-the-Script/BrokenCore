@@ -4,6 +4,7 @@
     "compatibilityLevel": "JAVA_21",
     "plugin": "net.thebrokenscript.brokencore.impl.BCMixinPlugin",
     "mixins": [
+        "client.features.gravity.EntitySprintDustMixin",
         "client.features.shader.IrisShaderInjectorMixin",
         "compat.cameraOverhaul.CameraSystemMixin",
         "compat.immptl.TrackedEntityImmPtlMixin",
@@ -102,6 +103,7 @@
         "features.fluidcontrol.FlowingFluidMixin",
         "features.gravity.AABBMixin",
         "features.gravity.EntityMixin",
+        "features.gravity.GravitySuffocationMixin",
         "features.gravity.LivingEntityMixin",
         "features.gravity.PlayerMixin",
         "features.input.PlayerInputExtMixin",
@@ -140,6 +142,7 @@
         "client.features.gravity.CameraMixin",
         "client.features.gravity.EntityRenderDispatcherMixin",
         "client.features.gravity.EntityRendererMixin",
+        "client.features.gravity.ParticleSprintDustMixin",
         "client.features.gui.EditBoxMixin",
         "client.features.gui.GuiGraphicsInvoker",
         "client.features.gui.MouseHandlerInvoker",

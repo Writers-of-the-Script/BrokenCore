@@ -3,6 +3,7 @@ plugins {
     id("tbs-minecraft")
 
     id("dev.yumi.gradle.licenser") version "4.0.+"
+    kotlin("kapt")
 }
 
 base.archivesName = "brokencore-common"
@@ -92,7 +93,9 @@ dependencies {
     compileOnly("org.jcodec:jcodec:0.2.5")
     runtimeOnly("org.jcodec:jcodec:0.2.5")
 
-    compileOnlyApi("com.zigythebird.playeranim:PlayerAnimationLibNeo:${property("pal_version")}") {isTransitive=false}
+    compileOnlyApi("com.zigythebird.playeranim:PlayerAnimationLibNeo:${property("pal_version")}") {
+        isTransitive = false
+    }
 }
 
 tasks.jar {
@@ -102,3 +105,6 @@ tasks.jar {
 }
 
 operator fun String.invoke() = prop(this)
+repositories {
+    mavenCentral()
+}

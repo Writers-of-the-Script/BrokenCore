@@ -67,6 +67,7 @@ public abstract class EntityMixin implements EntityGravityExt {
     @Unique private GravityCollision.Body bc$body;
     @Unique private GravityCollision.Move bc$movementResult;
     @Unique private Vec3 bc$groundNormal;
+    @Unique private boolean bc$insideGravityMove;
 
     @Shadow @Final protected SynchedEntityData entityData;
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType") @Shadow public Optional<BlockPos> mainSupportingBlockPos;
@@ -173,9 +174,9 @@ public abstract class EntityMixin implements EntityGravityExt {
     }
 
     @ModifyVariable(method = "setBoundingBox", at = @At("HEAD"), argsOnly = true)
-    private AABB bc$keepRawBounds(AABB bounds) {
-        var ext = (AABBExt) bounds;
-        if (!ext.bc$isGravityBody()) return bounds;
+    private AABB bc$keepRawBounds(AABB bb) {
+        var ext = (AABBExt) bb;
+        if (!ext.bc$isGravityBody()) return bb;
 
         var body = ext.bc$obb();
         var offset = ext.bc$gravityBodyCenterOffset();
@@ -351,11 +352,16 @@ public abstract class EntityMixin implements EntityGravityExt {
     @WrapMethod(method = "move")
     private void bc$gravityMove(MoverType type, Vec3 movement, Operation<Void> original) {
         var previous = bc$movementResult;
+        boolean previousInside = bc$insideGravityMove;
+
         bc$movementResult = null;
+        bc$insideGravityMove = true;
+
         try {
             original.call(type, movement);
         } finally {
             bc$movementResult = previous;
+            bc$insideGravityMove = previousInside;
         }
     }
 
@@ -386,17 +392,31 @@ public abstract class EntityMixin implements EntityGravityExt {
         return bc$toWorld(new Vec3(0, local.y, 0));
     }
 
-    @WrapOperation(
-        method = "move",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/Entity;collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
-        )
+    @WrapMethod(
+        method = "collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
     )
-    public Vec3 bc$recordGroundContact(Entity instance, Vec3 movement, Operation<Vec3> original) {
+    private Vec3 bc$recordGroundContact(
+        Vec3 movement,
+        Operation<Vec3> original
+    ) {
+        if (!bc$insideGravityMove || bc$movementResult != null) {
+            return original.call(movement);
+        }
+
         var body = bc$body();
-        if (body == null) return original.call(instance, movement);
-        bc$movementResult = GravityCollision.collide(instance, body, movement);
+
+        if (body == null) {
+            return original.call(movement);
+        }
+
+        var entity = (Entity) (Object) this;
+
+        bc$movementResult = GravityCollision.collide(
+            entity,
+            body,
+            movement
+        );
+
         return bc$movementResult.movement();
     }
 
