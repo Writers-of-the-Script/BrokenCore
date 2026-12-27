@@ -1,10 +1,10 @@
-package net.thebrokenscript.brokencore.api.util
+package net.thebrokenscript.brokencore.api.util.data
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Vec3i
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.thebrokenscript.brokencore.api.dsl.rowMajorOrder
-import net.thebrokenscript.brokencore.api.util.data.PairEntry
+import net.thebrokenscript.brokencore.api.util.CuboidBlockIterator
 import java.util.function.BiConsumer
 
 class CuboidArray<T> : Map<Vec3i, T> {

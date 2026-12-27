@@ -1,4 +1,4 @@
-package net.thebrokenscript.brokencore.api.util
+package net.thebrokenscript.brokencore.api.util.data
 
 
 class IntRangeMap<V> : RangeMap<Int, V>() {
