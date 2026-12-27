@@ -74,13 +74,18 @@ class PlatformRegistriesImpl : PlatformRegistries {
                     callback: (E) -> Unit,
                     entryCtor: (ResourceKey<R>) -> E
                 ): E {
-                    if (BCConfigs.startup.debug.registryDebugLogging) {
-                        BrokenCore.LOGGER.debug("Registering {} to registry {}...", id, registry.location())
+                    val entry = entryCtor(ResourceKey.create(registry, id))
+
+                    if (event.registryKey == registry) {
+                        if (BCConfigs.startup.debug.registryDebugLogging) {
+                            BrokenCore.LOGGER.debug("Registering {} to registry {}...", id, registry.location())
+                        }
+
+                        event.register(registry, id, getter)
+                        callback(entry)
                     }
 
-                    event.register(registry, id, getter)
-
-                    return entryCtor(ResourceKey.create(registry, id)).also { callback(it) }
+                    return entry
                 }
             })
 

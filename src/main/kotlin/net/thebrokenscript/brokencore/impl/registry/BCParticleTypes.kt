@@ -1,11 +1,10 @@
 package net.thebrokenscript.brokencore.impl.registry
 
-import net.thebrokenscript.brokencore.api.util.Side
-import net.thebrokenscript.brokencore.api.util.SideOnly
 import net.thebrokenscript.brokencore.impl.ForceRuntimeInit
 
+// FIXME: don't particle types need to registered on server as well?
+
 @ForceRuntimeInit
-@SideOnly(Side.CLIENT)
 object BCParticleTypes {
     @JvmField
     val INVISIBLE = BCReg.simpleParticle("invisible")
