@@ -1,6 +1,6 @@
 package net.thebrokenscript.brokencore.api.client.music.track
 
-import net.thebrokenscript.brokencore.api.util.DoubleRangeMap
+import net.thebrokenscript.brokencore.api.util.data.DoubleRangeMap
 
 class MusicTrack(
     var time: Double

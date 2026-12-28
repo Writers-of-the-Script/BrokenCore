@@ -9,7 +9,7 @@ import net.thebrokenscript.brokencore.api.util.annotation.UnfinishedApi
 import net.thebrokenscript.brokencore.api.dsl.putVec3i
 import net.thebrokenscript.brokencore.api.structure_nodes.abst.AbstractDistortionNode
 import net.thebrokenscript.brokencore.api.structure_nodes.abst.AbstractStructureNode
-import net.thebrokenscript.brokencore.api.util.CuboidArray
+import net.thebrokenscript.brokencore.api.util.data.CuboidArray
 import net.thebrokenscript.brokencore.impl.registry.BCStructureNodeTypes
 
 @UnfinishedApi

@@ -5,7 +5,7 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.block.state.BlockState
 import net.thebrokenscript.brokencore.api.util.annotation.UnfinishedApi
-import net.thebrokenscript.brokencore.api.util.CuboidArray
+import net.thebrokenscript.brokencore.api.util.data.CuboidArray
 
 @UnfinishedApi
 abstract class AbstractDistortionNode(nodePos: BlockPos) : AbstractStructureNode(nodePos) {

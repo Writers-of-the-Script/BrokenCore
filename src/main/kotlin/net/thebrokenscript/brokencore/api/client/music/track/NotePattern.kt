@@ -1,7 +1,7 @@
 package net.thebrokenscript.brokencore.api.client.music.track
 
 import net.thebrokenscript.brokencore.api.client.music.instrument.AbstractInstrument
-import net.thebrokenscript.brokencore.api.util.DoubleRangeMap
+import net.thebrokenscript.brokencore.api.util.data.DoubleRangeMap
 
 class NotePattern(
     var time: Double,
