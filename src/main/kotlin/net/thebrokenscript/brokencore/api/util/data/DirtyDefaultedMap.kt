@@ -12,7 +12,7 @@ class DirtyDefaultedMap<T, E>(default: (T) -> E) : DefaultedMap<T, E>(default) {
     }
 
     override fun putAll(from: Map<out T, E>) {
-        for ((k, v) in from) {
+        for ([k, v] in from) {
             if (this[k] != v) {
                 dirty = true
                 break

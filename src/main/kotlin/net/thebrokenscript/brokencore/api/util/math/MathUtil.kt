@@ -221,25 +221,24 @@ data class VoxelShapeHitResult(
 
 fun VoxelShape.rayCastAtCursor(distance: Number, blockPos: BlockPos = BlockPos(0, 0, 0)): VoxelShapeHitResult? {
     var hitResult: VoxelShapeHitResult? = null
-    val dirPos = getCursorWorldDirAndPos()
+    (val first, val start = second) = getCursorWorldDirAndPos()
     val intersection = RayAabIntersection()
-    val start = dirPos.second
     val end =
-        dirPos.second
+        start
             .toVec3()
-            .add(dirPos.first.toVec3().multiply(distance.toDouble(), distance.toDouble(), distance.toDouble()))
-    intersection.set(dirPos.second.x, dirPos.second.y, dirPos.second.z, dirPos.first.x, dirPos.first.y, dirPos.first.z)
+            .add(first.toVec3().multiply(distance.toDouble(), distance.toDouble(), distance.toDouble()))
+    intersection.set(start.x, start.y, start.z, first.x, first.y, first.z)
     forAllBoxes { d, d1, d2, d3, d4, d5 ->
         if (intersection.test(d.toFloat(), d1.toFloat(), d2.toFloat(), d3.toFloat(), d4.toFloat(), d5.toFloat())) {
             Shapes.box(d, d1, d2, d3, d4, d5).clip(start.toVec3(), end, blockPos)?.let { result ->
                 val nearFar = Vector2f()
                 val mn = Vector3f(d.toFloat(), d1.toFloat(), d2.toFloat())
                 val mx = Vector3f(d3.toFloat(), d4.toFloat(), d5.toFloat())
-                Intersectionf.intersectRayAab(start, Vector3f(dirPos.first), mx, mn, nearFar)
-                val hitPos = Vector3f(start).add(Vector3f(dirPos.first).mul(nearFar.x))
+                Intersectionf.intersectRayAab(start, Vector3f(first), mx, mn, nearFar)
+                val hitPos = Vector3f(start).add(Vector3f(first).mul(nearFar.x))
                 hitResult = VoxelShapeHitResult(
                     Vector3f(start),
-                    Vector3f(dirPos.first),
+                    Vector3f(first),
                     hitPos,
                     result.direction
                 )
@@ -251,9 +250,9 @@ fun VoxelShape.rayCastAtCursor(distance: Number, blockPos: BlockPos = BlockPos(0
 }
 
 fun ClientLevel.rayCastAtCursor(distance: Number = MC.player!!.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE)): BlockHitResult {
-    val dirPos = getCursorWorldDirAndPos()
-    val end = dirPos.first.mul(distance.toFloat())
-    return rayCast(dirPos.second.toVec3(), end.toVec3())
+    (val first, val second) = getCursorWorldDirAndPos()
+    val end = first.mul(distance.toFloat())
+    return rayCast(second.toVec3(), end.toVec3())
 }
 
 
@@ -292,7 +291,7 @@ fun getAngleTo(from: Vector2f, to: Vector2f): Float {
  * @return The wrapped value within the [min, max] range.
  */
 fun wrap(value: Int, min: Number, max: Number): Int {
-    val (mi, mx) = Pair(min.toInt(), max.toInt() - min.toInt())
+    val [mi, mx] = Pair(min.toInt(), max.toInt() - min.toInt())
     val range = mx - mi
     if (range == 0) return mi
     var wrappedValue = (value - mi) % range
@@ -308,7 +307,7 @@ fun wrap(value: Int, min: Number, max: Number): Int {
  * @return The wrapped value within the [min, max] range.
  */
 fun wrap(value: Double, min: Number, max: Number): Double {
-    val (mi, mx) = Pair(min.toDouble(), max.toDouble() - min.toDouble())
+    val [mi, mx] = Pair(min.toDouble(), max.toDouble() - min.toDouble())
     val range = mx - mi
     if (range == 0.0) return mi
     var wrappedValue = (value - mi) % range
@@ -324,7 +323,7 @@ fun wrap(value: Double, min: Number, max: Number): Double {
  * @return The wrapped value within the [min, max] range.
  */
 fun wrap(value: Float, min: Number, max: Number): Float {
-    val (mi, mx) = Pair(min.toFloat(), max.toFloat() - min.toFloat())
+    val [mi, mx] = Pair(min.toFloat(), max.toFloat() - min.toFloat())
     val range = mx - mi
     if (range == 0f) return mi
     var wrappedValue = (value - mi) % range
@@ -340,7 +339,7 @@ fun wrap(value: Float, min: Number, max: Number): Float {
  * @return The wrapped value within the [min, max] range.
  */
 fun wrap(value: Long, min: Number, max: Number): Long {
-    val (mi, mx) = Pair(min.toLong(), max.toLong() - min.toLong())
+    val [mi, mx] = Pair(min.toLong(), max.toLong() - min.toLong())
     val range = mx - mi
     if (range == 0L) return mi
     var wrappedValue = (value - mi) % range

@@ -22,13 +22,15 @@ class CuboidArray<T> : Map<Vec3i, T> {
     private val data: Array<T?>
     private val cachedKeys: HashSet<Vec3i>
 
+    private val xyMul: Int
+
     override val keys get() = HashSet(cachedKeys)
     override val values get() = data.filterNotNull()
     override val entries get() = buildSet { cachedKeys.forEach { add(PairEntry(it, tryGet(it))) } }
 
     override fun isEmpty() = cachedKeys.isEmpty()
 
-    override fun containsKey(key: Vec3i) = data[key.index()] != null
+    override fun containsKey(key: Vec3i) = data[key.x - this.x + ((key.y - this.y) * sizeX) + ((key.z - this.z) * xyMul)] != null
 
     override fun containsValue(value: T) = data.contains(value)
 
@@ -40,6 +42,7 @@ class CuboidArray<T> : Map<Vec3i, T> {
         this.sizeY = sizeY
         this.sizeZ = sizeZ
         size = sizeX * sizeY * sizeZ
+        xyMul = sizeX * sizeY
         @Suppress("UNCHECKED_CAST")
         data = arrayOfNulls<Any>(size) as Array<T?>
         cachedKeys = HashSet(size)
@@ -60,17 +63,17 @@ class CuboidArray<T> : Map<Vec3i, T> {
     )
 
     override fun forEach(action: BiConsumer<in Vec3i, in T>) = iter.forEach { action.accept(it, tryGet(it))}
-    override operator fun get(key: Vec3i) = data[key.index()]
+    override operator fun get(key: Vec3i) = data[key.x - this.x + ((key.y - this.y) * sizeX) + ((key.z - this.z) * xyMul)]
     operator fun get(x: Int, y: Int, z: Int) =
-        data[x - this.x + ((y - this.y) * sizeX) + ((z - this.z) * sizeX * sizeY)]
+        data[x - this.x + ((y - this.y) * sizeX) + ((z - this.z) * xyMul)]
 
 
     override fun getOrDefault(key: Vec3i, defaultValue: T): T {
-        return data[key.index()] ?: defaultValue
+        return data[key.x - this.x + ((key.y - this.y) * sizeX) + ((key.z - this.z) * xyMul)] ?: defaultValue
     }
 
     operator fun set(pos: Vec3i, v: T) : T? {
-        val i = pos.index()
+        val i = pos.x - this.x + ((pos.y - this.y) * sizeX) + ((pos.z - this.z) * xyMul)
         val last = data[i]
         if (last == null) cachedKeys.add(pos)
         data[i] = v
@@ -78,7 +81,7 @@ class CuboidArray<T> : Map<Vec3i, T> {
     }
 
     operator fun set(x: Int, y: Int, z: Int, v: T) : T? {
-        val i = x - this.x + ((y - this.y) * sizeX) + ((z - this.z) * sizeX * sizeY)
+        val i = x - this.x + ((y - this.y) * sizeX) + ((z - this.z) * xyMul)
         val last = data[i]
         if (last == null) cachedKeys.add(Vec3i(x, y, z))
         data[i] = v
@@ -86,7 +89,7 @@ class CuboidArray<T> : Map<Vec3i, T> {
     }
 
     fun remove(pos: Vec3i): T? {
-        val i = pos.index()
+        val i = pos.x - this.x + ((pos.y - this.y) * sizeX) + ((pos.z - this.z) * xyMul)
         val last = data[i]
         data[i] = null
         cachedKeys.remove(pos)
@@ -94,7 +97,7 @@ class CuboidArray<T> : Map<Vec3i, T> {
     }
 
     fun putIfAbsent(pos: Vec3i, v: T) {
-        val i = pos.index()
+        val i = pos.x - this.x + ((pos.y - this.y) * sizeX) + ((pos.z - this.z) * xyMul)
         if (data[i] == null) {
             data[i] = v
             cachedKeys.add(pos)
@@ -102,7 +105,6 @@ class CuboidArray<T> : Map<Vec3i, T> {
     }
 
 
-    private fun Vec3i.index() = rowMajorOrder(x, y, z, sizeX, sizeY)
     private fun tryGet(key: Vec3i) = get(key) ?: throw NullPointerException("this should never happen")
 
 }

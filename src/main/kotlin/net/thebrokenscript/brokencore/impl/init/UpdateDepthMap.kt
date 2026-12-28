@@ -23,6 +23,7 @@ internal object UpdateDepthMap {
         }
 
         PlayerEvents.PLACE_BLOCK.on {
+
             val level = ctx.level
             val pos = ctx.clickedPos
             val chunk = level.getChunk(pos)

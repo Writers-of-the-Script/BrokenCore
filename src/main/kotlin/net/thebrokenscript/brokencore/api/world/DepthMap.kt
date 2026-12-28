@@ -1,19 +1,15 @@
 package net.thebrokenscript.brokencore.api.world
 
 import net.minecraft.core.BlockPos
-import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.ByteArrayTag
 import net.minecraft.nbt.Tag
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.chunk.ChunkAccess
-import net.minecraft.world.level.chunk.ProtoChunk
 import net.thebrokenscript.brokencore.api.data.NbtSerializable
-import net.thebrokenscript.brokencore.api.dsl.getData
 import net.thebrokenscript.brokencore.api.dsl.getDataOrNull
 import net.thebrokenscript.brokencore.api.dsl.setData
 import net.thebrokenscript.brokencore.api.util.data.ByteArrayConverter
-import net.thebrokenscript.brokencore.api.world.DepthMap.Data
 import net.thebrokenscript.brokencore.impl.registry.BCDataAttachments
 import java.nio.ByteBuffer
 import kotlin.math.abs

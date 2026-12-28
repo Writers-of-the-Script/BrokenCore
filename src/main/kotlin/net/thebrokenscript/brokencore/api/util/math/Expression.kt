@@ -20,11 +20,6 @@ class Expression private constructor(private val list: List<Any>) {
     private typealias N = Number
 
     fun tryEvaluate() = try {evaluate()} catch (_: Exception) {null}
-    class ByteArrayClassLoader : ClassLoader() {
-        fun defineClass(name: String?, b: ByteArray): Class<*>? {
-            return defineClass(name, b, 0, b.size)
-        }
-    }
 
     fun evaluate(): Number {
         class Holder(val number: Number?, val op: Int?, val params: MutableList<Number>, val funcName: String?)

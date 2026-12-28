@@ -3,10 +3,8 @@ package net.thebrokenscript.brokencore.api.client.particle
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.Camera
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.particle.SpriteSet
 import net.minecraft.core.Direction
 import net.thebrokenscript.brokencore.api.dsl.orthoUnitVectors
-import net.thebrokenscript.brokencore.api.global.toRadians
 import net.thebrokenscript.brokencore.api.util.Side
 import net.thebrokenscript.brokencore.api.util.SideOnly
 import org.joml.Vector3f
@@ -27,9 +25,9 @@ abstract class CrossRibbonParticle(level: ClientLevel, x: Double, y: Double, z: 
         val dirVec = Vector3f(nextRelativePos).sub(relativePos).normalize()
         val w = .375f
         val uv = getSegmentUV(i, relativePos, nextRelativePos, renderInfo, partialTicks)
-        val ortho = dirVec.orthoUnitVectors(Direction.Axis.Y)
-        val xOfs = ortho.first.mul(w)
-        val zOfs = ortho.second.mul(w)
+        (val first, val second) = dirVec.orthoUnitVectors(Direction.Axis.Y)
+        val xOfs = first.mul(w)
+        val zOfs = second.mul(w)
         val xBL = Vector3f(relativePos).sub(xOfs)
         val xBR = Vector3f(relativePos).add(xOfs)
         val xTL = Vector3f(nextRelativePos).sub(xOfs)
