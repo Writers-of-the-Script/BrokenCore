@@ -7,7 +7,7 @@
     "authors": [
         "${mod_authors}"
     ],
-    "license": "ARR",
+    "license": "OSL-3.0",
     "icon": "assets/${mod_id}/logo.png",
     "environment": "*",
     "accessWidener": "brokencore.accesswidener",
