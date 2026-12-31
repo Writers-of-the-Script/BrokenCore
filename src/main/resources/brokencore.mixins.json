@@ -5,7 +5,7 @@
   "plugin": "net.thebrokenscript.brokencore.impl.BCMixinPlugin",
   "mixins": [
     "client.features.gravity.EntitySprintDustMixin",
-    "client.features.shader.IrisShaderInjectorMixin",
+    "compat.iris.IrisShaderInjectorMixin",
     "compat.cameraOverhaul.CameraSystemMixin",
     "compat.immptl.TrackedEntityImmPtlMixin",
     "compat.iris.ShaderChunkRendererAccessor",

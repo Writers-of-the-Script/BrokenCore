@@ -1,4 +1,4 @@
-package net.thebrokenscript.brokencore.impl.mixin.client.features.shader;
+package net.thebrokenscript.brokencore.impl.mixin.compat.iris;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import net.irisshaders.iris.gl.blending.AlphaTest;
