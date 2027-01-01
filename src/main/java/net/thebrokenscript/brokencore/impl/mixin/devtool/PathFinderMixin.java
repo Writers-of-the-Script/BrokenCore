@@ -46,7 +46,11 @@ public class PathFinderMixin implements PathFinderDebugExt {
         float searchDepthMultiplier,
         CallbackInfoReturnable<Path> cir
     ) {
-        bc$isCapturingDebug = this.bc$captureDebug.getAsBoolean();
+        if (bc$captureDebug != null) {
+            bc$isCapturingDebug = this.bc$captureDebug.getAsBoolean();
+        } else {
+            bc$isCapturingDebug = false;
+        }
         bc$closedSet = bc$isCapturingDebug ? new HashSet<>() : Set.of();
     }
 
