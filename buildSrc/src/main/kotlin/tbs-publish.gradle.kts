@@ -27,6 +27,19 @@ publishing {
 
                 artifact(tasks.named<AbstractArchiveTask>("dokkaHtmlJar"))
                 artifact(tasks.named<AbstractArchiveTask>("dokkaJavadocJar"))
+                configurations.findByName("modApi")?.let { modApi ->
+                    pom.withXml {
+                        val list = asNode().appendNode("dependencies")
+                        modApi.dependencies.forEach {
+                            list.appendNode("dependency").apply {
+                                appendNode("groupId", it.group)
+                                appendNode("artifactId", it.name)
+                                appendNode("version", it.version)
+                                appendNode("scope", "compile")
+                            }
+                        }
+                    }
+                }
             }
         }
     }
