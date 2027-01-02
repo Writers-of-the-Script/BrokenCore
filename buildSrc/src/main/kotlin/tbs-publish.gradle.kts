@@ -28,9 +28,10 @@ publishing {
                 artifact(tasks.named<AbstractArchiveTask>("dokkaHtmlJar"))
                 artifact(tasks.named<AbstractArchiveTask>("dokkaJavadocJar"))
                 configurations.findByName("modApi")?.let { modApi ->
+                    val shared = modApi.dependencies + configurations.getByName("api").dependencies
                     pom.withXml {
                         val list = asNode().appendNode("dependencies")
-                        modApi.dependencies.forEach {
+                        shared.filter { it !is ProjectDependency && it.version != null }.forEach {
                             list.appendNode("dependency").apply {
                                 appendNode("groupId", it.group)
                                 appendNode("artifactId", it.name)
